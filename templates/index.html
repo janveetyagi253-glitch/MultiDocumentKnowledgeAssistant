@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knowly — Multi Document Knowledge Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">K</div><div><b>knowly</b><small>DOCUMENT INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-scroll="overview"><span>◫</span> Overview</button>
+    <button class="nav-item" data-scroll="library"><span>▤</span> Knowledge library</button>
+    <button class="nav-item" data-scroll="assistant"><span>✧</span> AI assistant</button>
+    <div class="side-label tools-label">AI TOOLS</div>
+    <button class="nav-item" data-scroll="summary-panel"><span>▧</span> Smart summary</button>
+    <button class="nav-item" data-scroll="quiz-panel"><span>◎</span> Quiz generator</button>
+    <button class="nav-item" data-scroll="agents-panel"><span>⌘</span> Agent workflow</button>
+    <button class="nav-item" data-scroll="compare-panel"><span>⇄</span> Compare documents</button>
+    <div class="sidebar-bottom"><div class="avatar">AI</div><div><b>Personal workspace</b><small>Local demo environment</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="status-dot"></span><span>System ready</span><div class="profile">JD</div></div></header>
+    <section class="welcome" id="overview">
+      <div><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h1>Good ideas start with<br><span>better understanding.</span></h1><p>Bring your PDFs together. Ask questions, discover insights, and turn information into action.</p></div>
+      <div class="welcome-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="doc-float">PDF<br><b>AI</b></div><div class="spark">✦</div></div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-icon violet">▤</div><span>Documents</span><strong id="stat-docs">0</strong><small>In your library</small></div>
+      <div class="stat-card"><div class="stat-icon blue">▦</div><span>Pages indexed</span><strong id="stat-pages">0</strong><small>Across all PDFs</small></div>
+      <div class="stat-card"><div class="stat-icon green">⌕</div><span>Knowledge chunks</span><strong id="stat-chunks">0</strong><small>Searchable passages</small></div>
+      <div class="stat-card"><div class="stat-icon amber">✧</div><span>AI generation</span><strong id="stat-ai">OFF</strong><small id="ai-status">Search mode available</small></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel upload-panel" id="library">
+        <div class="panel-head"><div><div class="eyebrow">BUILD YOUR KNOWLEDGE BASE</div><h2>Knowledge library</h2><p>Upload one or more PDF documents to get started.</p></div><span class="pill">PDF · MAX 25 MB</span></div>
+        <label class="dropzone" for="pdf-input" id="dropzone"><div class="upload-symbol">↑</div><b>Drop your PDFs here</b><span>or <u>browse files</u> from your computer</span><small>Text-based PDFs work best · Multiple files supported</small><input id="pdf-input" type="file" accept=".pdf,application/pdf" multiple hidden></label>
+        <div class="upload-row"><span id="selected-files">No files selected</span><button class="btn primary" id="upload-btn">Upload documents <span>→</span></button></div>
+        <div id="upload-message" class="message" aria-live="polite"></div>
+        <div class="library-head"><b>Your documents</b><button class="text-btn" id="refresh-btn">↻ Refresh</button></div>
+        <div id="document-list" class="document-list"><div class="empty">Your library is waiting for its first PDF.</div></div>
+      </section>
+
+      <section class="panel assistant-panel" id="assistant">
+        <div class="panel-head"><div><div class="eyebrow">ASK YOUR KNOWLEDGE BASE</div><h2>AI assistant</h2><p>Get answers grounded in your uploaded documents.</p></div><span class="online"><i></i> Ready</span></div>
+        <label class="field-label" for="scope-select">SEARCH SCOPE</label><select id="scope-select" class="select"><option value="__all__">All uploaded documents</option></select>
+        <div class="chat-intro"><div class="bot-avatar">✧</div><div><b>Hi! I'm your document assistant.</b><p>Ask me to explain a concept, find a fact, or summarize a topic from your PDFs.</p></div></div>
+        <div class="suggestions"><button class="suggestion">What are the main topics?</button><button class="suggestion">Explain the key concepts simply.</button><button class="suggestion">What should I remember for exams?</button></div>
+        <div class="answer-box" id="answer-box"><div class="answer-placeholder">Your answer will appear here, along with source references.</div></div>
+        <div id="sources" class="sources"></div>
+        <div class="ask-row"><textarea id="question-input" rows="2" placeholder="Ask anything about your documents..."></textarea><button class="send-btn" id="ask-btn" aria-label="Ask question">↑</button></div>
+        <div class="tiny-note">Answers are grounded in retrieved PDF passages. Always verify important information against the source.</div>
+      </section>
+    </div>
+
+    <section class="tool-grid">
+      <article class="panel tool-panel" id="summary-panel"><div class="tool-title"><div class="tool-icon violet">▧</div><div><h3>Smart summary</h3><p>Turn long documents into clear revision notes.</p></div></div><label class="field-label">DOCUMENT</label><select class="select tool-file"><option value="__all__">All documents</option></select><button class="btn secondary action-btn" data-action="summary">Generate summary <span>✦</span></button><div class="result-area" id="summary-result">Your structured summary will appear here.</div></article>
+      <article class="panel tool-panel" id="quiz-panel"><div class="tool-title"><div class="tool-icon blue">◎</div><div><h3>Quiz generator</h3><p>Test your understanding with AI-created MCQs.</p></div></div><label class="field-label">DOCUMENT</label><select class="select tool-file"><option value="__all__">All documents</option></select><button class="btn secondary action-btn" data-action="quiz">Generate 8 questions <span>✦</span></button><div class="result-area" id="quiz-result">Your practice quiz will appear here.</div></article>
+      <article class="panel tool-panel" id="agents-panel"><div class="tool-title"><div class="tool-icon green">⌘</div><div><h3>Multi-agent workflow</h3><p>Specialized AI roles work through your material.</p></div></div><label class="field-label">DOCUMENT</label><select class="select tool-file"><option value="__all__">All documents</option></select><button class="btn secondary action-btn" data-action="agents">Run agent workflow <span>✦</span></button><div class="result-area" id="agents-result">Research · Learning · Assessment · Verification</div></article>
+    </section>
+
+    <section class="panel compare-panel" id="compare-panel"><div class="panel-head"><div><div class="eyebrow">DISCOVER THE CONNECTIONS</div><h2>Compare documents</h2><p>Find shared ideas and differences between two PDFs.</p></div><div class="compare-icon">⇄</div></div><div class="compare-controls"><div><label class="field-label">DOCUMENT A</label><select id="compare-a" class="select"><option value="">Select first PDF</option></select></div><div class="versus">VS</div><div><label class="field-label">DOCUMENT B</label><select id="compare-b" class="select"><option value="">Select second PDF</option></select></div><button class="btn primary" id="compare-btn">Compare PDFs →</button></div><div class="result-area" id="compare-result">Your comparison will appear here.</div></section>
+
+    <footer>KNOWLY · MULTI DOCUMENT KNOWLEDGE ASSISTANT <span>Built to make learning more connected.</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
